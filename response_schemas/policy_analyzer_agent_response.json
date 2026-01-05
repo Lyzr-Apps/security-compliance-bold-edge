@@ -1,0 +1,172 @@
+{
+  "agent_name": "Policy Analyzer Agent",
+  "agent_id": "695c15e1457887dd859fb6f7",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes organizational policies and procedures against compliance framework requirements, identifies policy gaps and missing controls",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "policy_findings": [
+        {
+          "finding_id": "string",
+          "policy_area": "string",
+          "framework_requirement": "string",
+          "gap_description": "string",
+          "severity": "string",
+          "affected_frameworks": [
+            "string"
+          ],
+          "remediation": "string"
+        }
+      ],
+      "summary": "string",
+      "total_gaps": "number",
+      "critical_gaps_count": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "policy_findings": [
+        {
+          "finding_id": "POL-001",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.6 Removal or adjustment of access rights (ISO 27001:2013)",
+          "gap_description": "The policy does not specify formal processes for timely removal or modification of user access rights when role changes or employment is terminated.",
+          "severity": "High",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Establish formal procedures to promptly remove or adjust access rights upon employment termination or role change, and document responsibilities for managing this process."
+        },
+        {
+          "finding_id": "POL-002",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.3 Management of privileged access rights",
+          "gap_description": "Policy lacks specific controls for the assignment, monitoring, and review of privileged (administrative) access rights.",
+          "severity": "Critical",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Define procedures for assigning, reviewing, and monitoring privileged access rights, including periodic audits and approval workflows."
+        },
+        {
+          "finding_id": "POL-003",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.4 Management of secret authentication information of users",
+          "gap_description": "No mention of procedures for securely managing, storing, or transmitting secret authentication information (e.g., passwords, tokens).",
+          "severity": "Medium",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Include controls for the secure management, storage, and transmission of all secret authentication information, following best practices such as encryption and restricted access."
+        },
+        {
+          "finding_id": "POL-004",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.4.1 Information access restriction",
+          "gap_description": "The policy does not reference technical controls for restricting access to application functions, data, or system capabilities based on roles and business needs.",
+          "severity": "High",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Define and implement controls to restrict access to information and application functions according to business requirements and user roles, including access control lists (ACLs) and role-based access controls (RBAC)."
+        },
+        {
+          "finding_id": "POL-005",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.1.2 Access to networks and network services",
+          "gap_description": "No coverage of controls or requirements for granting and controlling access to networks and network services.",
+          "severity": "Medium",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Document policies and controls for authorizing access to networks and network services and ensuring only authorized users can access these resources."
+        }
+      ],
+      "summary": "The current access control policy covers user provisioning, password requirements, and access reviews, but misses several ISO 27001 required controls. Key gaps include the lack of privileged access management, formal procedures for access removal, management of secret authentication information, technical restrictions to application data/functions, and network access controls. Addressing these areas is essential for full ISO 27001 alignment.",
+      "total_gaps": 5,
+      "critical_gaps_count": 1
+    },
+    "metadata": {
+      "agent_name": "Policy Analyzer Agent",
+      "timestamp": "2024-06-11T13:16:42Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "policy_findings": [
+        {
+          "finding_id": "POL-001",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.6 Removal or adjustment of access rights (ISO 27001:2013)",
+          "gap_description": "The policy does not specify formal processes for timely removal or modification of user access rights when role changes or employment is terminated.",
+          "severity": "High",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Establish formal procedures to promptly remove or adjust access rights upon employment termination or role change, and document responsibilities for managing this process."
+        },
+        {
+          "finding_id": "POL-002",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.3 Management of privileged access rights",
+          "gap_description": "Policy lacks specific controls for the assignment, monitoring, and review of privileged (administrative) access rights.",
+          "severity": "Critical",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Define procedures for assigning, reviewing, and monitoring privileged access rights, including periodic audits and approval workflows."
+        },
+        {
+          "finding_id": "POL-003",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.2.4 Management of secret authentication information of users",
+          "gap_description": "No mention of procedures for securely managing, storing, or transmitting secret authentication information (e.g., passwords, tokens).",
+          "severity": "Medium",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Include controls for the secure management, storage, and transmission of all secret authentication information, following best practices such as encryption and restricted access."
+        },
+        {
+          "finding_id": "POL-004",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.4.1 Information access restriction",
+          "gap_description": "The policy does not reference technical controls for restricting access to application functions, data, or system capabilities based on roles and business needs.",
+          "severity": "High",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Define and implement controls to restrict access to information and application functions according to business requirements and user roles, including access control lists (ACLs) and role-based access controls (RBAC)."
+        },
+        {
+          "finding_id": "POL-005",
+          "policy_area": "Access Control",
+          "framework_requirement": "A.9.1.2 Access to networks and network services",
+          "gap_description": "No coverage of controls or requirements for granting and controlling access to networks and network services.",
+          "severity": "Medium",
+          "affected_frameworks": [
+            "ISO27001"
+          ],
+          "remediation": "Document policies and controls for authorizing access to networks and network services and ensuring only authorized users can access these resources."
+        }
+      ],
+      "summary": "The current access control policy covers user provisioning, password requirements, and access reviews, but misses several ISO 27001 required controls. Key gaps include the lack of privileged access management, formal procedures for access removal, management of secret authentication information, technical restrictions to application data/functions, and network access controls. Addressing these areas is essential for full ISO 27001 alignment.",
+      "total_gaps": 5,
+      "critical_gaps_count": 1
+    },
+    "metadata": {
+      "agent_name": "Policy Analyzer Agent",
+      "timestamp": "2024-06-11T13:16:42Z"
+    }
+  },
+  "test_timestamp": "2026-01-05T19:56:35.038263",
+  "test_passed": true
+}

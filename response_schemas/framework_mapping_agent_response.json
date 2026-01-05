@@ -1,0 +1,394 @@
+{
+  "agent_name": "Framework Mapping Agent",
+  "agent_id": "695c15ee6363be71980eec71",
+  "agent_purpose": "analyzer",
+  "description": "Maps identified findings to specific compliance framework controls, assigns severity ratings, and generates prioritized remediation recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "mapped_findings": [
+        {
+          "finding_id": "string",
+          "original_finding_source": "string",
+          "finding_summary": "string",
+          "framework_mappings": [
+            {
+              "framework": "string",
+              "control_id": "string",
+              "control_title": "string",
+              "requirement": "string"
+            }
+          ],
+          "severity": "string",
+          "priority_order": "number",
+          "remediation_steps": [
+            {
+              "step": "number",
+              "action": "string",
+              "responsible_party": "string",
+              "estimated_effort": "string"
+            }
+          ]
+        }
+      ],
+      "compliance_summary": {
+        "total_mapped_findings": "number",
+        "critical_findings": "number",
+        "high_findings": "number",
+        "medium_findings": "number",
+        "low_findings": "number",
+        "frameworks_affected": [
+          "string"
+        ],
+        "estimated_remediation_timeline": "string"
+      },
+      "prioritized_actions": [
+        {
+          "priority": "number",
+          "action": "string",
+          "due_date": "string",
+          "expected_impact": "string"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "mapped_findings": [
+        {
+          "finding_id": "MAP-001",
+          "original_finding_source": "Technical",
+          "finding_summary": "Missing encryption for data at rest in secondary backup systems",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC6.1",
+              "control_title": "Logical and Physical Access Controls",
+              "requirement": "Data at rest must be appropriately protected, including encryption"
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 32(1)(a)",
+              "control_title": "Security of Processing",
+              "requirement": "Implement appropriate technical measures, such as encryption, to ensure data security"
+            }
+          ],
+          "severity": "Critical",
+          "priority_order": 1,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Identify all secondary backup systems storing sensitive or personal data.",
+              "responsible_party": "Infrastructure Team",
+              "estimated_effort": "1-2 days"
+            },
+            {
+              "step": 2,
+              "action": "Implement encryption at rest using industry-standard algorithms and key management.",
+              "responsible_party": "Infrastructure Team",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Document encryption implementation and update related IT security policies.",
+              "responsible_party": "Compliance/IT Security",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        },
+        {
+          "finding_id": "MAP-002",
+          "original_finding_source": "Technical",
+          "finding_summary": "Insufficient logging in third-party integrations",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC7.2",
+              "control_title": "System Operations",
+              "requirement": "Logs of system activities must be captured and monitored, especially for third-party interactions"
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 32(1)(d)",
+              "control_title": "Security of Processing",
+              "requirement": "Ensure the ongoing integrity and availability of systems, including monitoring/logging for processing activities"
+            }
+          ],
+          "severity": "High",
+          "priority_order": 2,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Conduct an audit to identify gaps in current logging for all third-party integrations.",
+              "responsible_party": "IT Operations",
+              "estimated_effort": "1-2 days"
+            },
+            {
+              "step": 2,
+              "action": "Enhance logging mechanisms to capture relevant events for all third-party system interactions.",
+              "responsible_party": "Development Team",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Establish central log monitoring and review procedures.",
+              "responsible_party": "IT Security/Compliance",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        },
+        {
+          "finding_id": "MAP-003",
+          "original_finding_source": "Policy",
+          "finding_summary": "No documented data retention policy",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC1.1",
+              "control_title": "Control Environment",
+              "requirement": "The entity should establish and communicate policies on data retention."
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 5(1)(e)",
+              "control_title": "Storage Limitation",
+              "requirement": "Personal data must not be kept in identifiable form for longer than necessary; retention policies must be defined and documented."
+            }
+          ],
+          "severity": "High",
+          "priority_order": 3,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Develop a comprehensive data retention and disposal policy aligned with regulatory and business requirements.",
+              "responsible_party": "Legal/Compliance",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 2,
+              "action": "Review and classify all data assets to determine appropriate retention schedules.",
+              "responsible_party": "Data Governance",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Communicate and train staff on the new policy and procedures.",
+              "responsible_party": "HR/Compliance",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        }
+      ],
+      "compliance_summary": {
+        "total_mapped_findings": 3,
+        "critical_findings": 1,
+        "high_findings": 2,
+        "medium_findings": 0,
+        "low_findings": 0,
+        "frameworks_affected": [
+          "SOC2",
+          "GDPR"
+        ],
+        "estimated_remediation_timeline": "Approximately 5-6 weeks for high-priority actions"
+      },
+      "prioritized_actions": [
+        {
+          "priority": 1,
+          "action": "Implement encryption at rest for all secondary backup systems",
+          "due_date": "Within 2 weeks",
+          "expected_impact": "Eliminates data exposure risk and addresses SOC2 and GDPR requirements for encryption"
+        },
+        {
+          "priority": 2,
+          "action": "Enhance and centralize logging for all third-party integrations",
+          "due_date": "Within 3 weeks",
+          "expected_impact": "Boosts incident response capabilities and ensures compliance with monitoring requirements"
+        },
+        {
+          "priority": 3,
+          "action": "Develop and communicate a data retention policy",
+          "due_date": "Within 6 weeks",
+          "expected_impact": "Reduces legal risk and enables proper data lifecycle management"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Framework Mapping Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "mapped_findings": [
+        {
+          "finding_id": "MAP-001",
+          "original_finding_source": "Technical",
+          "finding_summary": "Missing encryption for data at rest in secondary backup systems",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC6.1",
+              "control_title": "Logical and Physical Access Controls",
+              "requirement": "Data at rest must be appropriately protected, including encryption"
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 32(1)(a)",
+              "control_title": "Security of Processing",
+              "requirement": "Implement appropriate technical measures, such as encryption, to ensure data security"
+            }
+          ],
+          "severity": "Critical",
+          "priority_order": 1,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Identify all secondary backup systems storing sensitive or personal data.",
+              "responsible_party": "Infrastructure Team",
+              "estimated_effort": "1-2 days"
+            },
+            {
+              "step": 2,
+              "action": "Implement encryption at rest using industry-standard algorithms and key management.",
+              "responsible_party": "Infrastructure Team",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Document encryption implementation and update related IT security policies.",
+              "responsible_party": "Compliance/IT Security",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        },
+        {
+          "finding_id": "MAP-002",
+          "original_finding_source": "Technical",
+          "finding_summary": "Insufficient logging in third-party integrations",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC7.2",
+              "control_title": "System Operations",
+              "requirement": "Logs of system activities must be captured and monitored, especially for third-party interactions"
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 32(1)(d)",
+              "control_title": "Security of Processing",
+              "requirement": "Ensure the ongoing integrity and availability of systems, including monitoring/logging for processing activities"
+            }
+          ],
+          "severity": "High",
+          "priority_order": 2,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Conduct an audit to identify gaps in current logging for all third-party integrations.",
+              "responsible_party": "IT Operations",
+              "estimated_effort": "1-2 days"
+            },
+            {
+              "step": 2,
+              "action": "Enhance logging mechanisms to capture relevant events for all third-party system interactions.",
+              "responsible_party": "Development Team",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Establish central log monitoring and review procedures.",
+              "responsible_party": "IT Security/Compliance",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        },
+        {
+          "finding_id": "MAP-003",
+          "original_finding_source": "Policy",
+          "finding_summary": "No documented data retention policy",
+          "framework_mappings": [
+            {
+              "framework": "SOC2",
+              "control_id": "CC1.1",
+              "control_title": "Control Environment",
+              "requirement": "The entity should establish and communicate policies on data retention."
+            },
+            {
+              "framework": "GDPR",
+              "control_id": "Art. 5(1)(e)",
+              "control_title": "Storage Limitation",
+              "requirement": "Personal data must not be kept in identifiable form for longer than necessary; retention policies must be defined and documented."
+            }
+          ],
+          "severity": "High",
+          "priority_order": 3,
+          "remediation_steps": [
+            {
+              "step": 1,
+              "action": "Develop a comprehensive data retention and disposal policy aligned with regulatory and business requirements.",
+              "responsible_party": "Legal/Compliance",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 2,
+              "action": "Review and classify all data assets to determine appropriate retention schedules.",
+              "responsible_party": "Data Governance",
+              "estimated_effort": "1-2 weeks"
+            },
+            {
+              "step": 3,
+              "action": "Communicate and train staff on the new policy and procedures.",
+              "responsible_party": "HR/Compliance",
+              "estimated_effort": "1-2 days"
+            }
+          ]
+        }
+      ],
+      "compliance_summary": {
+        "total_mapped_findings": 3,
+        "critical_findings": 1,
+        "high_findings": 2,
+        "medium_findings": 0,
+        "low_findings": 0,
+        "frameworks_affected": [
+          "SOC2",
+          "GDPR"
+        ],
+        "estimated_remediation_timeline": "Approximately 5-6 weeks for high-priority actions"
+      },
+      "prioritized_actions": [
+        {
+          "priority": 1,
+          "action": "Implement encryption at rest for all secondary backup systems",
+          "due_date": "Within 2 weeks",
+          "expected_impact": "Eliminates data exposure risk and addresses SOC2 and GDPR requirements for encryption"
+        },
+        {
+          "priority": 2,
+          "action": "Enhance and centralize logging for all third-party integrations",
+          "due_date": "Within 3 weeks",
+          "expected_impact": "Boosts incident response capabilities and ensures compliance with monitoring requirements"
+        },
+        {
+          "priority": 3,
+          "action": "Develop and communicate a data retention policy",
+          "due_date": "Within 6 weeks",
+          "expected_impact": "Reduces legal risk and enables proper data lifecycle management"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Framework Mapping Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "test_timestamp": "2026-01-05T19:57:14.983927",
+  "test_passed": true
+}

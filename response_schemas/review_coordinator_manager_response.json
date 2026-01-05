@@ -1,0 +1,585 @@
+{
+  "agent_name": "Review Coordinator Manager",
+  "agent_id": "695c15f96363be71980eec72",
+  "agent_purpose": "manager",
+  "description": "Orchestrates compliance review workflow, aggregates findings from sub-agents into comprehensive prioritized compliance assessment report",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "review_metadata": {
+        "review_id": "string",
+        "organization": "string",
+        "target_frameworks": [
+          "string"
+        ],
+        "review_date": "string",
+        "reviewers": "string"
+      },
+      "executive_summary": {
+        "compliance_posture": "string",
+        "critical_findings": "number",
+        "high_findings": "number",
+        "medium_findings": "number",
+        "low_findings": "number",
+        "overall_risk_rating": "string",
+        "key_highlights": [
+          "string"
+        ]
+      },
+      "consolidated_findings": {
+        "policy_findings": [
+          {
+            "finding_id": "string",
+            "policy_area": "string",
+            "framework_requirement": "string",
+            "gap_description": "string",
+            "severity": "string",
+            "remediation": "string"
+          }
+        ],
+        "technical_findings": [
+          {
+            "finding_id": "string",
+            "control_area": "string",
+            "finding_title": "string",
+            "description": "string",
+            "severity": "string",
+            "current_state": "string",
+            "remediation": "string"
+          }
+        ],
+        "mapped_findings": [
+          {
+            "finding_id": "string",
+            "finding_summary": "string",
+            "framework_mappings": [
+              {
+                "framework": "string",
+                "control_id": "string"
+              }
+            ],
+            "severity": "string",
+            "priority_order": "number"
+          }
+        ]
+      },
+      "compliance_coverage": {
+        "soc2_status": "string"
+      },
+      "remediation_roadmap": {
+        "phase_1_immediate": [
+          {
+            "item": "string",
+            "due": "string"
+          }
+        ],
+        "phase_2_short_term": [
+          {
+            "item": "string",
+            "due": "string"
+          }
+        ],
+        "phase_3_medium_term": [
+          {
+            "item": "string",
+            "due": "string"
+          }
+        ],
+        "phase_4_long_term": [
+          "any"
+        ]
+      },
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_involved": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "review_metadata": {
+        "review_id": "SOC2-20240607-SaaSCloud",
+        "organization": "SaaS Company (cloud infrastructure)",
+        "target_frameworks": [
+          "SOC2"
+        ],
+        "review_date": "2024-06-07T15:35:00Z",
+        "reviewers": "Policy Analyzer, Technical Assessment, Framework Mapping agents"
+      },
+      "executive_summary": {
+        "compliance_posture": "Partially Compliant",
+        "critical_findings": 1,
+        "high_findings": 3,
+        "medium_findings": 1,
+        "low_findings": 0,
+        "overall_risk_rating": "High",
+        "key_highlights": [
+          "Multi-factor authentication (MFA) for privileged access is lacking\u2014most urgent gap and critical SOC2 risk.",
+          "Manual access provisioning/deprovisioning and absence of automated review increases risk of unauthorized access and orphaned accounts.",
+          "Logs are not centralized or monitored, which inhibits timely detection and response to security events.",
+          "Incident response plan lacks defined roles, escalation paths, and regular exercises; systemic procedural risk remains.",
+          "System architecture documentation incomplete\u2014critical data flows and segmentation not documented."
+        ]
+      },
+      "consolidated_findings": {
+        "policy_findings": [
+          {
+            "finding_id": "POL-001",
+            "policy_area": "Access Control",
+            "framework_requirement": "CC6.1: Logical Access Security",
+            "gap_description": "Access control policy does not specify requirements for periodic access reviews, removal of access upon employee termination, or formal change management for access privileges.",
+            "severity": "High",
+            "remediation": "Update the access control policy to require regular (at least quarterly) access reviews; mandate immediate removal of access upon employment termination; institute a formal change process for access role changes."
+          },
+          {
+            "finding_id": "POL-002",
+            "policy_area": "Incident Response",
+            "framework_requirement": "CC7.3: Incident Response and Mitigation",
+            "gap_description": "Incident response plan lacks clearly defined roles and responsibilities, escalation procedures, and documentation requirements for post-incident review.",
+            "severity": "Medium",
+            "remediation": "Revise the incident response plan to include roles and escalation paths, define timelines for response steps, and require lessons learned sessions and documentation after security incidents."
+          },
+          {
+            "finding_id": "POL-003",
+            "policy_area": "System Architecture Documentation",
+            "framework_requirement": "CC1.2: Board Oversight of System Design and Operations",
+            "gap_description": "System architecture documentation does not explicitly map critical data flows, identify data classification for sensitive information, or outline segmentation controls.",
+            "severity": "High",
+            "remediation": "Enhance system architecture documentation to include diagrams showing all critical data flows, clearly identify where sensitive data is stored and processed, and explicitly state network segmentation controls."
+          },
+          {
+            "finding_id": "POL-004",
+            "policy_area": "Access Control",
+            "framework_requirement": "CC6.2: Identification and Authentication",
+            "gap_description": "Policy does not require multi-factor authentication (MFA) for access to production systems or sensitive data stores, nor does it specify password complexity or reset requirements.",
+            "severity": "Critical",
+            "remediation": "Require multi-factor authentication for all privileged and remote access to production systems, and establish minimum password complexity, expiration, and reset standards in the access control policy."
+          }
+        ],
+        "technical_findings": [
+          {
+            "finding_id": "TECH-001",
+            "control_area": "Access Control",
+            "finding_title": "Inadequate Access Provisioning and Deprovisioning Processes",
+            "description": "Current access control lacks automated provisioning and prompt deprovisioning for terminated employees.",
+            "severity": "High",
+            "current_state": "Manual processes introduce risk of excessive access, privilege creep, and exposure of sensitive data.",
+            "remediation": "Implement automated IAM workflows integrated with HR lifecycle events and enforce quarterly reviews."
+          },
+          {
+            "finding_id": "TECH-002",
+            "control_area": "Authentication",
+            "finding_title": "Lack of Multi-Factor Authentication (MFA) for Administrative Access",
+            "description": "No MFA for privileged users increases compromise risk.",
+            "severity": "Critical",
+            "current_state": "Password-only authentication for all users.",
+            "remediation": "Enforce MFA in cloud and SaaS admin portals for all privileged accounts."
+          },
+          {
+            "finding_id": "TECH-003",
+            "control_area": "Monitoring & Logging",
+            "finding_title": "Insufficient Log Collection and Centralization",
+            "description": "Logs not centralized or monitored, impairing event detection.",
+            "severity": "High",
+            "current_state": "Decentralized storage; limited aggregation.",
+            "remediation": "Deploy SIEM for centralized log retention and configure alerts."
+          },
+          {
+            "finding_id": "TECH-004",
+            "control_area": "Incident Response",
+            "finding_title": "Inadequate Incident Detection and Escalation Procedures",
+            "description": "Procedures lack defined SLAs and readiness exercises.",
+            "severity": "Medium",
+            "current_state": "Informal processes, unclear SLAs.",
+            "remediation": "Formalize plan, define SLAs, and perform regular tabletop exercises."
+          },
+          {
+            "finding_id": "TECH-005",
+            "control_area": "Change Management",
+            "finding_title": "Lack of Formal Change Management and Approval Workflow",
+            "description": "Production changes not consistently tracked; insufficient audit trail.",
+            "severity": "Medium",
+            "current_state": "Partial documentation; weak approval.",
+            "remediation": "Implement change management platform with enforced approvals and auditing."
+          }
+        ],
+        "mapped_findings": [
+          {
+            "finding_id": "MAP-001",
+            "finding_summary": "Lack of periodic access reviews, insufficient deprovisioning, manual access provisioning, no HR integration, and missing formal change management for access privileges.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC6.1"
+              },
+              {
+                "framework": "SOC2",
+                "control_id": "CC9.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 2
+          },
+          {
+            "finding_id": "MAP-002",
+            "finding_summary": "No multi-factor authentication for privileged or production systems, missing password complexity rules.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC6.2"
+              }
+            ],
+            "severity": "Critical",
+            "priority_order": 1
+          },
+          {
+            "finding_id": "MAP-003",
+            "finding_summary": "Logs are not centralized or monitored in SIEM; poor aggregation/retention.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC7.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 3
+          },
+          {
+            "finding_id": "MAP-004",
+            "finding_summary": "Incident response plan lacks clearly defined roles, escalation, documentation; informal/untested process.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC7.4"
+              }
+            ],
+            "severity": "Medium",
+            "priority_order": 4
+          },
+          {
+            "finding_id": "MAP-005",
+            "finding_summary": "System architecture documentation does not map sensitive data flows or segmentation.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC3.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 5
+          }
+        ]
+      },
+      "compliance_coverage": {
+        "soc2_status": "Approximately 70% coverage; significant deficiencies in identity, authentication, incident response, and monitoring."
+      },
+      "remediation_roadmap": {
+        "phase_1_immediate": [
+          {
+            "item": "Deploy multi-factor authentication for all privileged and production accounts.",
+            "due": "0-30 days"
+          },
+          {
+            "item": "Enforce strong password complexity requirements organization-wide.",
+            "due": "0-30 days"
+          }
+        ],
+        "phase_2_short_term": [
+          {
+            "item": "Automate quarterly access reviews and integrate access provisioning/deprovisioning with HR systems.",
+            "due": "1-3 months"
+          },
+          {
+            "item": "Centralize log collection and monitoring via a SIEM platform.",
+            "due": "1-3 months"
+          },
+          {
+            "item": "Update architecture documentation to map sensitive data flows and segmentation.",
+            "due": "1-3 months"
+          }
+        ],
+        "phase_3_medium_term": [
+          {
+            "item": "Document and communicate incident response roles, escalation, and SLAs.",
+            "due": "3-6 months"
+          },
+          {
+            "item": "Perform regular tabletop exercises to validate incident response readiness.",
+            "due": "3-6 months"
+          },
+          {
+            "item": "Implement change management workflow with audit trail.",
+            "due": "3-6 months"
+          }
+        ],
+        "phase_4_long_term": []
+      },
+      "next_steps": [
+        "Assign an owner for each remediation action and set up a compliance project tracking board.",
+        "Immediately initiate planning and MFA rollout for privileged access.",
+        "Begin evaluation and procurement of SIEM or log centralization solutions.",
+        "Update both access policies and technical configurations in parallel.",
+        "Schedule incident response plan update and tabletop drill in the next quarter.",
+        "Reassess SOC2 status after phase 1 and 2 actions are implemented."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Review Coordinator Manager",
+      "timestamp": "2024-06-07T15:36:00Z",
+      "sub_agents_involved": [
+        "Policy Analyzer Agent",
+        "Technical Assessment Agent",
+        "Framework Mapping Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "review_metadata": {
+        "review_id": "SOC2-20240607-SaaSCloud",
+        "organization": "SaaS Company (cloud infrastructure)",
+        "target_frameworks": [
+          "SOC2"
+        ],
+        "review_date": "2024-06-07T15:35:00Z",
+        "reviewers": "Policy Analyzer, Technical Assessment, Framework Mapping agents"
+      },
+      "executive_summary": {
+        "compliance_posture": "Partially Compliant",
+        "critical_findings": 1,
+        "high_findings": 3,
+        "medium_findings": 1,
+        "low_findings": 0,
+        "overall_risk_rating": "High",
+        "key_highlights": [
+          "Multi-factor authentication (MFA) for privileged access is lacking\u2014most urgent gap and critical SOC2 risk.",
+          "Manual access provisioning/deprovisioning and absence of automated review increases risk of unauthorized access and orphaned accounts.",
+          "Logs are not centralized or monitored, which inhibits timely detection and response to security events.",
+          "Incident response plan lacks defined roles, escalation paths, and regular exercises; systemic procedural risk remains.",
+          "System architecture documentation incomplete\u2014critical data flows and segmentation not documented."
+        ]
+      },
+      "consolidated_findings": {
+        "policy_findings": [
+          {
+            "finding_id": "POL-001",
+            "policy_area": "Access Control",
+            "framework_requirement": "CC6.1: Logical Access Security",
+            "gap_description": "Access control policy does not specify requirements for periodic access reviews, removal of access upon employee termination, or formal change management for access privileges.",
+            "severity": "High",
+            "remediation": "Update the access control policy to require regular (at least quarterly) access reviews; mandate immediate removal of access upon employment termination; institute a formal change process for access role changes."
+          },
+          {
+            "finding_id": "POL-002",
+            "policy_area": "Incident Response",
+            "framework_requirement": "CC7.3: Incident Response and Mitigation",
+            "gap_description": "Incident response plan lacks clearly defined roles and responsibilities, escalation procedures, and documentation requirements for post-incident review.",
+            "severity": "Medium",
+            "remediation": "Revise the incident response plan to include roles and escalation paths, define timelines for response steps, and require lessons learned sessions and documentation after security incidents."
+          },
+          {
+            "finding_id": "POL-003",
+            "policy_area": "System Architecture Documentation",
+            "framework_requirement": "CC1.2: Board Oversight of System Design and Operations",
+            "gap_description": "System architecture documentation does not explicitly map critical data flows, identify data classification for sensitive information, or outline segmentation controls.",
+            "severity": "High",
+            "remediation": "Enhance system architecture documentation to include diagrams showing all critical data flows, clearly identify where sensitive data is stored and processed, and explicitly state network segmentation controls."
+          },
+          {
+            "finding_id": "POL-004",
+            "policy_area": "Access Control",
+            "framework_requirement": "CC6.2: Identification and Authentication",
+            "gap_description": "Policy does not require multi-factor authentication (MFA) for access to production systems or sensitive data stores, nor does it specify password complexity or reset requirements.",
+            "severity": "Critical",
+            "remediation": "Require multi-factor authentication for all privileged and remote access to production systems, and establish minimum password complexity, expiration, and reset standards in the access control policy."
+          }
+        ],
+        "technical_findings": [
+          {
+            "finding_id": "TECH-001",
+            "control_area": "Access Control",
+            "finding_title": "Inadequate Access Provisioning and Deprovisioning Processes",
+            "description": "Current access control lacks automated provisioning and prompt deprovisioning for terminated employees.",
+            "severity": "High",
+            "current_state": "Manual processes introduce risk of excessive access, privilege creep, and exposure of sensitive data.",
+            "remediation": "Implement automated IAM workflows integrated with HR lifecycle events and enforce quarterly reviews."
+          },
+          {
+            "finding_id": "TECH-002",
+            "control_area": "Authentication",
+            "finding_title": "Lack of Multi-Factor Authentication (MFA) for Administrative Access",
+            "description": "No MFA for privileged users increases compromise risk.",
+            "severity": "Critical",
+            "current_state": "Password-only authentication for all users.",
+            "remediation": "Enforce MFA in cloud and SaaS admin portals for all privileged accounts."
+          },
+          {
+            "finding_id": "TECH-003",
+            "control_area": "Monitoring & Logging",
+            "finding_title": "Insufficient Log Collection and Centralization",
+            "description": "Logs not centralized or monitored, impairing event detection.",
+            "severity": "High",
+            "current_state": "Decentralized storage; limited aggregation.",
+            "remediation": "Deploy SIEM for centralized log retention and configure alerts."
+          },
+          {
+            "finding_id": "TECH-004",
+            "control_area": "Incident Response",
+            "finding_title": "Inadequate Incident Detection and Escalation Procedures",
+            "description": "Procedures lack defined SLAs and readiness exercises.",
+            "severity": "Medium",
+            "current_state": "Informal processes, unclear SLAs.",
+            "remediation": "Formalize plan, define SLAs, and perform regular tabletop exercises."
+          },
+          {
+            "finding_id": "TECH-005",
+            "control_area": "Change Management",
+            "finding_title": "Lack of Formal Change Management and Approval Workflow",
+            "description": "Production changes not consistently tracked; insufficient audit trail.",
+            "severity": "Medium",
+            "current_state": "Partial documentation; weak approval.",
+            "remediation": "Implement change management platform with enforced approvals and auditing."
+          }
+        ],
+        "mapped_findings": [
+          {
+            "finding_id": "MAP-001",
+            "finding_summary": "Lack of periodic access reviews, insufficient deprovisioning, manual access provisioning, no HR integration, and missing formal change management for access privileges.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC6.1"
+              },
+              {
+                "framework": "SOC2",
+                "control_id": "CC9.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 2
+          },
+          {
+            "finding_id": "MAP-002",
+            "finding_summary": "No multi-factor authentication for privileged or production systems, missing password complexity rules.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC6.2"
+              }
+            ],
+            "severity": "Critical",
+            "priority_order": 1
+          },
+          {
+            "finding_id": "MAP-003",
+            "finding_summary": "Logs are not centralized or monitored in SIEM; poor aggregation/retention.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC7.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 3
+          },
+          {
+            "finding_id": "MAP-004",
+            "finding_summary": "Incident response plan lacks clearly defined roles, escalation, documentation; informal/untested process.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC7.4"
+              }
+            ],
+            "severity": "Medium",
+            "priority_order": 4
+          },
+          {
+            "finding_id": "MAP-005",
+            "finding_summary": "System architecture documentation does not map sensitive data flows or segmentation.",
+            "framework_mappings": [
+              {
+                "framework": "SOC2",
+                "control_id": "CC3.2"
+              }
+            ],
+            "severity": "High",
+            "priority_order": 5
+          }
+        ]
+      },
+      "compliance_coverage": {
+        "soc2_status": "Approximately 70% coverage; significant deficiencies in identity, authentication, incident response, and monitoring."
+      },
+      "remediation_roadmap": {
+        "phase_1_immediate": [
+          {
+            "item": "Deploy multi-factor authentication for all privileged and production accounts.",
+            "due": "0-30 days"
+          },
+          {
+            "item": "Enforce strong password complexity requirements organization-wide.",
+            "due": "0-30 days"
+          }
+        ],
+        "phase_2_short_term": [
+          {
+            "item": "Automate quarterly access reviews and integrate access provisioning/deprovisioning with HR systems.",
+            "due": "1-3 months"
+          },
+          {
+            "item": "Centralize log collection and monitoring via a SIEM platform.",
+            "due": "1-3 months"
+          },
+          {
+            "item": "Update architecture documentation to map sensitive data flows and segmentation.",
+            "due": "1-3 months"
+          }
+        ],
+        "phase_3_medium_term": [
+          {
+            "item": "Document and communicate incident response roles, escalation, and SLAs.",
+            "due": "3-6 months"
+          },
+          {
+            "item": "Perform regular tabletop exercises to validate incident response readiness.",
+            "due": "3-6 months"
+          },
+          {
+            "item": "Implement change management workflow with audit trail.",
+            "due": "3-6 months"
+          }
+        ],
+        "phase_4_long_term": []
+      },
+      "next_steps": [
+        "Assign an owner for each remediation action and set up a compliance project tracking board.",
+        "Immediately initiate planning and MFA rollout for privileged access.",
+        "Begin evaluation and procurement of SIEM or log centralization solutions.",
+        "Update both access policies and technical configurations in parallel.",
+        "Schedule incident response plan update and tabletop drill in the next quarter.",
+        "Reassess SOC2 status after phase 1 and 2 actions are implemented."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Review Coordinator Manager",
+      "timestamp": "2024-06-07T15:36:00Z",
+      "sub_agents_involved": [
+        "Policy Analyzer Agent",
+        "Technical Assessment Agent",
+        "Framework Mapping Agent"
+      ]
+    }
+  },
+  "test_timestamp": "2026-01-05T19:56:22.054853",
+  "test_passed": true
+}
